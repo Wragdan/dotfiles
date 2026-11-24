@@ -7,6 +7,7 @@ setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
 
 export EDITOR="nvim"
+export VERSION_ID="rolling"
 
 # Aliases
 [ -f "${ZDOTDIR:-$HOME/.config/zsh}/.aliasrc" ] && source "${ZDOTDIR:-$HOME/.config/zsh}/.aliasrc"
