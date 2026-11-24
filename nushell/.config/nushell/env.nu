@@ -18,7 +18,7 @@ $env.GOPATH = $"($env.XDG_DATA_HOME)/go"
 $env.GOMODCACHE = $"($env.XDG_CACHE_HOME)/go/mod"
 $env.SSH_AUTH_SOCK = "$(gpgconf --list-dirs agent-ssh-socket)"
 $env.LEDGER_FILE = "~/finance/main.journal"
-$env.GPG_TTY = (tty)
+$env.GPG_TTY = (/usr/bin/tty)
 
 path add $"($env.HOME)/.cargo/bin"
 path add $"($env.HOME)/.local/share/cargo/bin"

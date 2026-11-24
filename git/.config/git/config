@@ -53,6 +53,8 @@
 
 [rebase]
   autoStash = true
+  updateRefs = true
+  autosquash = true
 
 # Colors
 [color "blame"]
@@ -92,4 +94,3 @@
   enabled = true
 [mergetool "fugitive"]
   cmd = nvim -f -c \"Gvdiffsplit!\" \"$MERGED\"
-

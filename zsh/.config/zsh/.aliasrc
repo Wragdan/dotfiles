@@ -1,0 +1,86 @@
+# vim: set ft=zsh:
+
+# sudo not required for some system commands
+for command in mount umount sv pacman updatedb su shutdown poweroff reboot ; do
+	alias $command="sudo $command"
+done; unset command
+
+# Check if main exists and use instead of master
+function git_main_branch() {
+  command git rev-parse --git-dir &>/dev/null || return
+  local ref
+  for ref in refs/{heads,remotes/{origin,upstream}}/{main,trunk,mainline,default}; do
+    if command git show-ref -q --verify $ref; then
+      echo ${ref:t}
+      return
+    fi
+  done
+  echo master
+}
+
+# Check for develop and similarly named branches
+function git_develop_branch() {
+  command git rev-parse --git-dir &>/dev/null || return
+  local branch
+  for branch in dev devel development; do
+    if command git show-ref -q --verify refs/heads/$branch; then
+      echo $branch
+      return
+    fi
+  done
+  echo develop
+}
+
+alias e=$EDITOR
+alias zshrc="$EDITOR $ZSH/.zshrc" 
+
+alias l='eza -1A --group-directories-first --color=always --git-ignore'
+alias ls="l"
+alias la='l -l --time-style="+%Y-%m-%d %H:%M" --no-permissions --octal-permissions'
+
+# git aliases
+alias ga='git add'
+alias gb='git branch'
+alias gba='git branch --all'
+alias gc='git commit --verbose'
+alias gc!='git commit --verbose --amend'
+alias gcn!='git commit --verbose --no-edit --amend'
+alias gcb='git checkout -b'
+alias gcm='git checkout $(git_main_branch)'
+alias gcd='git checkout $(git_develop_branch)'
+alias gco='git checkout'
+alias gd='git diff --output-indicator-new=" " --output-indicator-old=" "'
+alias gds='gd --staged'
+alias glh='git pull origin $(git rev-parse --abbrev-ref HEAD)'
+alias gph="git push origin HEAD"
+alias gl='git pull'
+alias glo='git log --graph --all --pretty=format:"%C(magenta)%h %C(white) %an  %ar%C(blue)  %D%n%s%n"'
+alias gp='git push'
+alias gst='git status --short'
+
+# Shortenings
+alias k="kubectl"
+alias tf="tofu"
+alias history="history 1"
+
+# Voidlinux
+alias xbi='sudo xbps-install -S'
+alias xbr='sudo xbps-remove -R'
+alias xbu='sudo xbps-install -Su'
+alias xbf='xbps-query -Rs'
+alias xbo='sudo xbps-remove -ov'
+alias xbc='sudo xbps-remove -Ov'
+
+
+# Work aliases
+alias gsw="gcloud config configurations activate"
+alias gdev="gsw dev"
+alias gsbx="gsw sandbox"
+alias gprod="gsw production"
+
+wt-switch-widget() {
+  BUFFER='wt switch'
+  zle accept-line
+}
+zle -N wt-switch-widget
+bindkey '^W' wt-switch-widget

@@ -1,35 +1,31 @@
 export ZSH=$HOME/.config/zsh
 
-### ---- history config -------------------------------------
 export HISTFILE=~/.cache/zsh/history
-
-# How many commands zsh will load to memory.
 export HISTSIZE=10000
-
-# How many commands history will save on file.
 export SAVEHIST=10000
-
-# History won't save duplicates.
 setopt HIST_IGNORE_ALL_DUPS
-
-# History won't show duplicates on search.
 setopt HIST_FIND_NO_DUPS
 
 export EDITOR="nvim"
 
 # Aliases
-[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/shell/aliasrc" ] && source ${XDG_CONFIG_HOME:-$HOME/.config}/shell/aliasrc
-[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/shell/secrets" ] && source ${XDG_CONFIG_HOME:-$HOME/.config}/shell/secrets
+[ -f "${ZDOTDIR:-$HOME/.config/zsh}/.aliasrc" ] && source "${ZDOTDIR:-$HOME/.config/zsh}/.aliasrc"
+#[ -f "${XDG_CONFIG_HOME:-$HOME/.config}/shell/secrets" ] && source ${XDG_CONFIG_HOME:-$HOME/.config}/shell/secrets
 
 export PATH="$PATH:$HOME/.cargo/bin"
 export PATH="$PATH:$HOME/.local/share/cargo/bin"
 export PATH="$PATH:$HOME/.local/share/go/bin"
 export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/go/bin"
+#export PATH="$PATH:/opt/homebrew/bin"
+#export PATH="$PATH:/opt/homebrew/share/google-cloud-sdk/bin"
 
 eval "$(zoxide init zsh)"
 eval "$(starship init zsh)"
 eval "$(fnm env --use-on-cd)"
+eval "$(wt config shell init zsh)"
+eval "$(atuin init zsh --disable-up-arrow)"
+#eval "$(mise activate zsh)"
 
 #vi mode
 bindkey -v
@@ -40,23 +36,14 @@ bindkey '^e' edit-command-line
 
 export GPG_TTY=$(tty)
 
-#if [[ $(uname) == "Linux" ]]; then
-#    #eval $(keychain --eval --quiet gitea-pc-gaming-01)
-#    #. /opt/asdf-vm/asdf.sh
-#fi
-
-PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
-
-# argc-completions
-#export ARGC_COMPLETIONS_ROOT="/Users/administrator/projects/argc-completions"
-#export ARGC_COMPLETIONS_PATH="$ARGC_COMPLETIONS_ROOT/completions/macos:$ARGC_COMPLETIONS_ROOT/completions"
-#export PATH="$ARGC_COMPLETIONS_ROOT/bin:$PATH"
-## To add completions for only the specified command, modify next line e.g. argc_scripts=( cargo git )
-#argc_scripts=( $(/bin/ls -p -1 "$ARGC_COMPLETIONS_ROOT/completions/macos" "$ARGC_COMPLETIONS_ROOT/completions" | sed -n 's/\.sh$//p') )
-#source <(argc --argc-completions zsh $argc_scripts)
+# PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/path.zsh.inc'; fi
-
 # The next line enables shell command completion for gcloud.
 if [ -f '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc' ]; then . '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc'; fi
+
+if [[ $(uname) == "Darwin" ]]; then
+  source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi

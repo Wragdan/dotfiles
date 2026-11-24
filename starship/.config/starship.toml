@@ -19,3 +19,8 @@ format = 'on [$project]($style) '
 [aws]
 disabled = true
 
+[pulumi]
+format = 'via [$symbol$stack]($style) '
+
+[nodejs]
+disabled = true

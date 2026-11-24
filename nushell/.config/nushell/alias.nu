@@ -135,7 +135,31 @@ def __edit_keybinding [] {
     }
 }
 
+def __wt_switch_keybinding [] {
+    {
+      name: wt_switch
+      modifier: control
+      keycode: char_w
+      mode: [emacs, vi_normal, vi_insert]
+      event: [
+        { send: executehostcommand, cmd: "wt switch" }
+      ]
+    }
+}
+
+def __sesh_picker_keybinding [] {
+    {
+      name: sesh_list
+      modifier: control
+      keycode: char_s
+      mode: [emacs, vi_normal, vi_insert]
+      event: [
+        { send: executehostcommand, cmd: "sesh picker --icons" }
+      ]
+    }
+}
+
 $env.config = (
     $env.config
-        | upsert keybindings ($env.config.keybindings | append [(__edit_keybinding)])
+        | upsert keybindings ($env.config.keybindings | append [(__edit_keybinding),(__wt_switch_keybinding),(__sesh_picker_keybinding)])
 )
