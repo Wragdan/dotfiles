@@ -47,6 +47,7 @@ vim.opt.undofile = true
 vim.opt.signcolumn = "yes"
 vim.opt.isfname:append("@-@")
 
+vim.opt.clipboard:append({ "unnamed" })
 vim.opt.clipboard:append({ "unnamedplus" })
 
 vim.opt.updatetime = 50

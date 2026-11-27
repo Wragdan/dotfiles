@@ -55,4 +55,6 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = "v1" },
 	-- undotree
 	{ src = "https://github.com/mbbill/undotree" },
+  --- color picker and highlighter
+  { src = "https://github.com/norcalli/nvim-colorizer.lua" },
 })

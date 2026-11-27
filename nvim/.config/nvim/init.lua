@@ -36,7 +36,7 @@ require('plugins.fzf')
 require('plugins.mason')
 require('plugins.treesitter')
 require('plugins.autocompletion')
-require('plugins.autocompletion')
+require('plugins.colorizer')
 
 
 vim.api.nvim_create_autocmd("LspProgress", {
