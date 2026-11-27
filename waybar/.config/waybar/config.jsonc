@@ -28,6 +28,8 @@
       "8": [],
       "9": []
     },
+    //"display-condition": "keep-named",
+    "display-condition": "only-populated",
     "format": "{icon}",
     "format-icons": {
       "default": "",
