@@ -45,7 +45,8 @@ window#waybar {
 #battery,
 #network,
 #memory,
-#cpu_graph,
+#cpu,
+#clock,
 #pulseaudio {
   margin-left: 20px;
 }
@@ -64,4 +65,8 @@ window#waybar {
 
 #memory {
   color: @red;
+}
+
+#custom-weather {
+  color: @lavender;
 }

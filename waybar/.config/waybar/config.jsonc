@@ -4,15 +4,15 @@
     "niri/workspaces",
     "niri/mode"
   ],
-  "modules-center": [
-    "clock"
-  ],
   "modules-right": [
+    "custom/weather",
+    "network#traffic",
     "cpu",
     "memory",
     "pulseaudio",
-    "network",
-    "battery"
+    "battery",
+    "network#signal",
+    "clock"
   ],
   "niri/workspaces": {
     "disable-scroll": true,
@@ -35,6 +35,11 @@
       "default": "",
       "active": ""
     }
+  },
+  "custom/weather": {
+    "exec": "~/.config/waybar/scripts/weather.sh",
+    "interval": 900,
+    "format": "{}"
   },
   "cpu": {
     "interval": 2,
@@ -61,12 +66,17 @@
       ]
     }
   },
-  "network": {
+  "network#signal": {
     "tooltip": false,
     "format-alt": "{essid} {ipaddr}",
     "format-wifi": "  {signalStrength}%",
     "format-ethernet": "{ipaddr}/{cidr}",
     "format-disconnected": "Disconnected ⚠"
+  },
+  "network#traffic": {
+    "tooltip": false,
+    "format": " {bandwidthUpBytesCompact}  {bandwidthDownBytesCompact}",
+    "interval": 1
   },
   "battery": {
     "states": {
