@@ -1,0 +1,67 @@
+@import "mocha.css";
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.modules-right {
+  padding: 0px 12px;
+}
+
+window#waybar {
+  background-color: @base;
+  color: @text;
+}
+
+#workspaces {
+  margin-left: 5px;
+  margin-top: 5px;
+}
+
+#workspaces button {
+  color: @lavender;
+}
+
+#workspaces button.active {
+  color: @blue;
+}
+
+#workspaces button.urgent {
+  color: @crust;
+  background: @green;
+  border-radius: 10px;
+}
+
+#workspaces button:hover {
+  background: transparent;
+  color: transparent;
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+#battery,
+#network,
+#memory,
+#cpu_graph,
+#pulseaudio {
+  margin-left: 20px;
+}
+
+#network {
+  color: @yellow;
+}
+
+#pulseaudio {
+  color: @blue;
+}
+
+#battery {
+  color: @green;
+}
+
+#memory {
+  color: @red;
+}

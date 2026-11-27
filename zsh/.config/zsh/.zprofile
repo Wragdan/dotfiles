@@ -29,3 +29,9 @@ export SSH_AUTH_SOCK="$(gpgconf --list-dirs agent-ssh-socket)"
 export MOZ_ENABLE_DBUS=1
 export TZ=America/Tegucigalpa
 export HARDWARECLOCK=localtime
+
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+  export XDG_CURENT_DESKTOP=niri
+  export XDG_SESSION_TYPE="wayland"
+  exec dbus-launch --exit-with-session niri --session
+fi
