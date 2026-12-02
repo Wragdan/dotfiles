@@ -30,7 +30,7 @@ export MOZ_ENABLE_DBUS=1
 export TZ=America/Tegucigalpa
 export HARDWARECLOCK=localtime
 
-if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ] || [ "$XDG_VTNR" = 2 ]; then
   export XDG_CURENT_DESKTOP=niri
   export XDG_SESSION_TYPE="wayland"
   exec dbus-launch --exit-with-session niri --session
