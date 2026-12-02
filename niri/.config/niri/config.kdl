@@ -2,6 +2,12 @@ prefer-no-csd
 environment {
   XDG_CURENT_DESKTOP "niri"
   XDG_SESSION_TYPE "wayland"
+  XCURSOR_THEME "Adwaita"
+  XCURSOR_SIZE "24"
+}
+cursor {
+  xcursor-theme "Adwaita"
+  xcursor-size 24
 }
 
 gestures {
@@ -15,23 +21,13 @@ input {
         
         repeat-rate 35
         repeat-delay 200
-        xkb {
-        }
+        xkb {}
         numlock
     }
 
     touchpad {
-        // off
         tap
-        // dwt
-        // dwtp
-        // drag false
-        // drag-lock
         natural-scroll
-        // accel-speed 0.2
-        // accel-profile "flat"
-        // scroll-method "two-finger"
-        // disabled-on-external-mouse
     }
 
     mouse {
@@ -57,7 +53,8 @@ layout {
     center-focused-column "never"
 
     preset-column-widths {
-        proportion 0.5
+        proportion 0.6
+        proportion 0.4
         proportion 0.5
     }
 
@@ -65,31 +62,20 @@ layout {
 
     focus-ring {
         width 1
-        active-color "#7fc8ff"
-        inactive-color "#505050"
+        active-color "#b4befe"
+        inactive-color "#313244"
     }
 
     // You can also add a border. It's similar to the focus ring, but always visible.
     border {
         off
-
-        width 1
-        active-color "#ffc87f"
-        inactive-color "#505050"
-
-        urgent-color "#9b0000"
     }
 
     shadow {
-        // on
-        softness 30
-        spread 5
-        offset x=0 y=5
-        color "#0007"
+        off
     }
 
-    struts {
-    }
+    struts { }
 }
 
 spawn-at-startup "waybar"
@@ -141,8 +127,12 @@ workspace "9" {}
 
 window-rule {
     match app-id=r#"librewolf$"#
-
     open-on-workspace "1"
+}
+
+window-rule {
+    match app-id=r#"ungoogled-chromium$"#
+    open-on-workspace "3"
 }
 
 binds {
