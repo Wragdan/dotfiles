@@ -4,12 +4,15 @@ confirm-close-surface = false
 
 theme = Catppuccin Mocha
 theme = catppuccin-mocha
-font-family = ""
-font-family = MesloLGS NF Regular
-font-size = 16
-adjust-cell-height = 1
-#adjust-cell-height = 4
-#adjust-cell-width = 1
+font-family = TX-02
+font-family = Berkeley Mono
+font-variation = wdth=90
+font-variation = wght=400
+font-variation = slnt=0
+font-feature = +calt
+font-feature = +ss02
+font-size = 20
+adjust-cell-height = -2%
 
 window-decoration = false
 window-padding-y = 8
