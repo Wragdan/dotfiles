@@ -12,7 +12,6 @@ font-feature = +calt
 font-feature = +ss01
 font-feature = +liga
 font-size = 18
-adjust-cell-height = -2%
 
 window-decoration = false
 window-padding-y = 8
