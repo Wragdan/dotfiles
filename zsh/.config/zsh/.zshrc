@@ -1,6 +1,5 @@
 export ZSH=$HOME/.config/zsh
 
-
 export GPG_TTY=$(tty)
 export HISTFILE=~/.cache/zsh/history
 export HISTSIZE=10000
@@ -47,4 +46,9 @@ if [ -f '/opt/homebrew/share/google-cloud-sdk/completion.zsh.inc' ]; then . '/op
 if [[ $(uname) == "Darwin" ]]; then
   source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   source $(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+if [[ $(uname) == "Linux" ]]; then
+  source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
 fi
