@@ -21,7 +21,9 @@ input {
         
         repeat-rate 35
         repeat-delay 200
-        xkb {}
+        xkb { 
+          layout "us" 
+        }
         numlock
     }
 
