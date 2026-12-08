@@ -1,5 +1,7 @@
 export ZSH=$HOME/.config/zsh
 
+
+export GPG_TTY=$(tty)
 export HISTFILE=~/.cache/zsh/history
 export HISTSIZE=10000
 export SAVEHIST=10000
@@ -34,8 +36,6 @@ export KEYTIMEOUT=1
 
 autoload edit-command-line; zle -N edit-command-line
 bindkey '^e' edit-command-line
-
-export GPG_TTY=$(tty)
 
 # PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 

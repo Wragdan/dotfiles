@@ -81,7 +81,7 @@ layout {
 spawn-at-startup "waybar"
 spawn-at-startup "mpd"
 spawn-at-startup "pipewire"
-//spawn-at-startup "gpg-connect-agent" "updatestartuptty" "/bye"
+spawn-at-startup "gpg-connect-agent" "updatestartuptty" "/bye"
 //spawn-at-startup "mpdris2-rs"
 
 hotkey-overlay {
